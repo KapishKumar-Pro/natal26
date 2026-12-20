@@ -40,6 +40,75 @@
   .ver { opacity: 1 !important; transform: none !important; }
   #som { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 10px); right: 10px; z-index: 6; width: 44px; height: 44px;
     border-radius: 50%; border: 0; background: rgba(14, 27, 61, .7); color: var(--neve); font-size: 1.2rem; display: none; }
+  #gl { z-index: 1; }
+  #fundo { z-index: 0; }
+  #titulo, #msg { display: none; }
+  #inicio { z-index: 10; gap: 18px; }
+  #inicio h1 { text-shadow: 0 4px 24px rgba(0,0,0,.4); }
+  #inicio p { max-width: 32ch; color: rgba(253,248,238,.88); }
+  #comecar, .acao { border: 0; border-radius: 999px; padding: 14px 32px; background: var(--ouro); color: var(--noite);
+    font-weight: 700; font-size: 1.1rem; box-shadow: 0 8px 26px rgba(242,193,78,.24); transition: transform .2s, box-shadow .2s; }
+  #comecar:hover, .acao:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(242,193,78,.36); }
+  #aviso { display: none; }
+  .etapa { position: fixed; inset: 0; z-index: 8; display: none; align-items: center; justify-content: center;
+    flex-direction: column; padding: 24px; text-align: center; background: radial-gradient(ellipse at 50% 35%, #1b3261 0%, rgba(14,27,61,.98) 76%); }
+  .etapa.active { display: flex; animation: surgir .7s both; }
+  #gift-screen, #book-screen { background: radial-gradient(ellipse at 50% 45%, rgba(31,58,114,.18), rgba(14,27,61,.76) 78%); }
+  .etapa h2 { margin: 0 0 8px; color: var(--ouro); font-size: clamp(1.7rem, 6vw, 2.6rem); }
+  .etapa p { margin: 0 0 20px; color: rgba(253,248,238,.88); line-height: 1.5; }
+  #embrulho { position: relative; width: min(60vw, 290px); height: min(48vh, 310px); min-height: 210px; margin: 12px 0 20px; }
+  #presente { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 20px;
+    background: transparent; touch-action: manipulation; }
+  #presente:focus-visible { outline: 3px solid var(--ouro); outline-offset: 6px; border-radius: 16px; }
+  #presente:after { content: "✦"; position: absolute; bottom: -5px; left: 50%; color: var(--ouro); font-size: 1.5rem;
+    transform: translateX(-50%); text-shadow: 0 0 14px rgba(242,193,78,.75); }
+  #contador { position: absolute; z-index: 2; top: 2px; right: 2px; display: grid; place-items: center; min-width: 54px; height: 54px;
+    padding: 0 10px; border: 2px solid rgba(255,255,255,.7); border-radius: 50%; background: #b92f3c; color: white; font: 700 1rem Georgia,serif;
+    box-shadow: 0 5px 16px rgba(0,0,0,.3); }
+  #capa-wrap { position: relative; width: min(78vw, 470px); height: min(61vh, 510px); margin: 14px 0 22px; }
+  #card-screen { padding: calc(env(safe-area-inset-top, 0px) + 74px) 20px 20px; display: none; grid-template-columns: 1fr 1fr; gap: 18px;
+    grid-template-rows: minmax(0, 1fr); align-items: stretch; justify-content: stretch; flex-direction: initial;
+    background: linear-gradient(90deg, rgba(9,18,40,.12), rgba(9,18,40,.56)); }
+  #card-screen.active { display: grid; }
+  .pagina { position: relative; min-height: 0; overflow: hidden; border: 1px solid rgba(242,193,78,.65); border-radius: 18px;
+    user-select: none; -webkit-user-select: none;
+    background: linear-gradient(110deg, #ddcba6, #f4e9d0 18%, #e8d9ba); box-shadow: 0 16px 42px rgba(0,0,0,.28); }
+  .pagina-conteudo { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 24px; text-align: center; color: #29373a;
+    background: repeating-linear-gradient(0deg, rgba(124,94,49,.025) 0 1px, transparent 1px 5px),
+      linear-gradient(110deg, #f2e5ca, #fff4dc 48%, #e8d9ba); }
+  .pagina-conteudo h3 { margin: 0 0 12px; color: #792d38; font-size: clamp(1.35rem, 3.5vw, 2rem); }
+  .pagina-conteudo p { max-width: 34ch; color: #354044; font-size: clamp(.98rem, 2.1vw, 1.16rem); line-height: 1.65; }
+  #pagina-arvore { background: linear-gradient(110deg, #ddcba6, #f4e9d0 18%, #e8d9ba); }
+  #conteudo-arvore { background: transparent; }
+  #conteudo-arvore { justify-content: space-between; }
+  #arvore-3d { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  #conteudo-arvore h3, #conteudo-arvore p { position: relative; z-index: 1; text-shadow: 0 1px 3px rgba(255,255,255,.82); }
+  #conteudo-mensagem h3 { color: #792d38; }
+  #conteudo-mensagem img { width: min(38%, 150px); max-height: 24%; object-fit: contain; margin-top: 12px; }
+  .raspar { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair;
+    user-select: none; -webkit-user-select: none; transition: opacity .8s; }
+  .raspar.fechado { opacity: 0; pointer-events: none; }
+  .dica { position: absolute; z-index: 2; top: 50%; left: 50%; transform: translate(-50%,-50%); pointer-events: none; color: white;
+    padding: 10px 16px; border-radius: 999px; background: rgba(14,27,61,.7); font-size: .95rem; }
+  .dica.escondida { opacity: 0; transition: opacity .3s; }
+  #boas-festas { position: fixed; z-index: 9; top: calc(env(safe-area-inset-top, 0px) + 22px); left: 0; right: 0; margin: 0;
+    text-align: center; color: var(--ouro); font-size: clamp(2rem, 7vw, 3.2rem); text-shadow: 0 3px 20px #000;
+    opacity: 0; pointer-events: none; }
+  #card-screen.active #boas-festas { animation: flutuar 3s ease-in-out infinite, surgir 1s .35s both; }
+  #som { z-index: 11; }
+  @keyframes surgir { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes flutuar { 0%,100% { margin-top: 0; } 50% { margin-top: -10px; } }
+  @media (max-width: 650px) {
+    #card-screen { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; gap: 10px; padding: 76px 12px 12px; }
+    .pagina-conteudo { padding: 14px; }
+    #conteudo-arvore { background: transparent; }
+    .pagina-conteudo h3, .pagina-conteudo p { text-shadow: 0 1px 3px rgba(255,255,255,.82); }
+    .pagina-conteudo p { margin: 4px 0; }
+    #conteudo-mensagem img { max-height: 20%; }
+    #capa-wrap { width: min(82vw, 390px); height: min(55vh, 430px); }
+    #embrulho { width: min(68vw, 280px); height: min(45vh, 290px); }
+  }
 </style>
 </head>
 <body>
@@ -54,11 +123,47 @@
   <img id="logo-ini" alt="Logotipo do Clube CTE de Informática">
   <h1 id="ini-titulo"></h1>
   <p>Tem um cartão de Natal à sua espera.</p>
-  <button id="abrir">Abrir o cartão</button>
+  <button id="comecar">Abrir</button>
   <span id="aviso">Vai ser pedido o acesso à câmara. Se preferir, pode recusar: o cartão abre na mesma.</span>
 </div>
 
-<audio id="voz" src="audio/mensagem.mp3" preload="auto"></audio>
+<section id="gift-screen" class="etapa" aria-label="Abrir a prenda">
+  <h2>Uma surpresa espera por si</h2>
+  <p>Toque na prenda para a desembrulhar.</p>
+  <div id="embrulho">
+    <button id="presente" aria-label="Desembrulhar prenda" title="Desembrulhar prenda">
+      <span id="contador">0/0</span></button>
+  </div>
+  <p id="instrucao-prenda" aria-live="polite">Quantos toques serão precisos?</p>
+</section>
+
+<section id="book-screen" class="etapa" aria-label="Livro de Natal">
+  <h2>Uma mensagem especial</h2>
+  <div id="capa-wrap" role="img" aria-label="Livro de Natal em 3D"></div>
+  <button id="abrir-livro" class="acao">Abrir</button>
+</section>
+
+<section id="card-screen" class="etapa" aria-label="Cartão de Natal">
+  <h1 id="boas-festas">Boas Festas!</h1>
+  <article class="pagina" id="pagina-arvore">
+    <div class="pagina-conteudo" id="conteudo-arvore">
+      <canvas id="arvore-3d" aria-hidden="true"></canvas>
+      <h3>Uma árvore cheia de luz</h3>
+      <p>Que a magia do Natal ilumine cada novo projeto.</p>
+    </div>
+    <span class="dica">Raspe para revelar</span>
+    <canvas class="raspar" aria-label="Raspe para revelar a árvore de Natal"></canvas>
+  </article>
+  <article class="pagina" id="pagina-mensagem">
+    <div class="pagina-conteudo" id="conteudo-mensagem">
+      <h3>Boas Festas!</h3>
+      <p id="mensagem-final"></p>
+      <img src="img/logo.png" alt="Logótipo do Clube CTE de Informática">
+    </div>
+    <span class="dica">Raspe para revelar</span>
+    <canvas class="raspar" aria-label="Raspe para revelar a mensagem"></canvas>
+  </article>
+</section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -165,27 +270,59 @@ const Musica = {
 const canvas = $("gl");
 const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.72;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 50);
-scene.add(new THREE.AmbientLight(0xffffff, 0.55));
-const sol = new THREE.DirectionalLight(0xfff0d0, 0.9); sol.position.set(2, 3, 3); scene.add(sol);
+scene.add(new THREE.HemisphereLight(0xffefd7, 0x202314, 0.44));
+scene.add(new THREE.AmbientLight(0xffffff, 0.18));
+const sol = new THREE.DirectionalLight(0xffe6bd, 1.05);
+sol.position.set(-3, 5, 6);
+sol.castShadow = true;
+sol.shadow.mapSize.set(1024, 1024);
+sol.shadow.camera.left = -7;
+sol.shadow.camera.right = 7;
+sol.shadow.camera.top = 7;
+sol.shadow.camera.bottom = -7;
+scene.add(sol);
+const preenchimento = new THREE.DirectionalLight(0xffd9a8, 0.2);
+preenchimento.position.set(4, 1, 2);
+scene.add(preenchimento);
 
+const canvasArvore = $("arvore-3d");
+const rendererArvore = new THREE.WebGLRenderer({ canvas: canvasArvore, alpha: true, antialias: true });
+rendererArvore.setPixelRatio(Math.min(devicePixelRatio, 2));
+rendererArvore.outputEncoding = THREE.sRGBEncoding;
+rendererArvore.toneMapping = THREE.ACESFilmicToneMapping;
+rendererArvore.toneMappingExposure = 0.88;
+const sceneArvore = new THREE.Scene();
+sceneArvore.add(new THREE.HemisphereLight(0xe4f6dc, 0x182514, 1));
+sceneArvore.add(new THREE.AmbientLight(0xffffff, 0.42));
 const arvore = new THREE.Group();
-arvore.scale.setScalar(0.72);
-arvore.position.set(0, -1.9, -5.5);
-scene.add(arvore);
+arvore.scale.setScalar(0.59);
+arvore.position.set(0, -1.24, 0);
+sceneArvore.add(arvore);
+const luzArvore = new THREE.PointLight(0xffedc1, 1.1, 9);
+luzArvore.position.set(0, 2.2, 2.5);
+sceneArvore.add(luzArvore);
+const cameraArvore = new THREE.PerspectiveCamera(38, 1, 0.1, 30);
+cameraArvore.position.set(0, 0.1, 6.2);
+cameraArvore.lookAt(0, 0.1, 0);
 
 // Cada nível: cone com pontas irregulares e ramos a cair
 function nivel(R, H, queda, seg) {
-  const pos = [0, H, 0], col = [0.42, 0.7, 0.38], idx = [];
+  const pos = [0, H, 0], col = [0.1, 0.45, 0.12], idx = [];
   for (let i = 0; i < seg; i++) {           // anel interior
     const a = i / seg * Math.PI * 2, r = R * 0.5 * (0.9 + Math.random() * 0.2);
-    pos.push(Math.cos(a) * r, H * 0.45, Math.sin(a) * r); col.push(0.1, 0.32, 0.17);
+    pos.push(Math.cos(a) * r, H * 0.45, Math.sin(a) * r); col.push(0.05, 0.23, 0.07);
   }
   for (let i = 0; i < seg; i++) {           // pontas: longas e curtas alternadas
     const a = i / seg * Math.PI * 2, longa = i % 2, r = R * (longa ? 1 : 0.6) * (0.88 + Math.random() * 0.24);
     pos.push(Math.cos(a) * r, -queda * (longa ? 1 : 0.3) + (Math.random() - 0.5) * 0.12, Math.sin(a) * r);
-    longa ? col.push(0.2, 0.5, 0.26) : col.push(0.09, 0.28, 0.15);
+    longa ? col.push(0.1, 0.46, 0.13) : col.push(0.06, 0.31, 0.08);
   }
   for (let i = 0; i < seg; i++) {
     const j = (i + 1) % seg, a = 1 + i, a2 = 1 + j, b = 1 + seg + i, b2 = 1 + seg + j;
@@ -195,7 +332,10 @@ function nivel(R, H, queda, seg) {
   g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
   g.setIndex(idx);
-  return new THREE.Mesh(g, new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true, side: THREE.DoubleSide }));
+  g.computeVertexNormals();
+  return new THREE.Mesh(g, new THREE.MeshStandardMaterial({
+    vertexColors: true, side: THREE.DoubleSide, roughness: 0.92, emissive: 0x001306, emissiveIntensity: 0.22
+  }));
 }
 
 const NIVEIS = 9, PASSO = 0.38, ALT = 1.1, Y0 = 0.35, RMAX = 1.7, RMIN = 0.4;
@@ -277,6 +417,335 @@ function presente(x, z, w, h, cor) {
 }
 presente(1.1, 0.7, 0.55, 0.4, 0xc23a3a); presente(-1.2, 0.5, 0.45, 0.5, 0x2c6fb0); presente(0.5, 1.2, 0.38, 0.3, 0x3a9a5a);
 
+/* Caixa e livro em malha 3D: os materiais e as formas seguem as referências. */
+const dourado = new THREE.MeshPhysicalMaterial({
+  color: 0xb98124, metalness: 0.12, roughness: 0.42, clearcoat: 0.12, clearcoatRoughness: 0.4
+});
+const livroLogo = new THREE.TextureLoader().load(CONFIG.logotipo);
+livroLogo.encoding = THREE.sRGBEncoding;
+
+function geometriaCaixa(largura, altura, profundidade, raio) {
+  const x = largura / 2, y = altura / 2, r = raio;
+  const forma = new THREE.Shape();
+  forma.moveTo(-x + r, -y);
+  forma.lineTo(x - r, -y); forma.quadraticCurveTo(x, -y, x, -y + r);
+  forma.lineTo(x, y - r); forma.quadraticCurveTo(x, y, x - r, y);
+  forma.lineTo(-x + r, y); forma.quadraticCurveTo(-x, y, -x, y - r);
+  forma.lineTo(-x, -y + r); forma.quadraticCurveTo(-x, -y, -x + r, -y);
+  const faceDepth = profundidade - raio * 1.2;
+  const geometry = new THREE.ExtrudeGeometry(forma, {
+    depth: faceDepth, bevelEnabled: true, bevelSegments: 3,
+    steps: 1, bevelSize: raio * 0.42, bevelThickness: raio * 0.6, curveSegments: 6
+  });
+  geometry.translate(0, 0, -faceDepth / 2);
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
+function texturaCapa(interior) {
+  const c = document.createElement("canvas");
+  c.width = 512; c.height = 720;
+  const ctx = c.getContext("2d");
+  const base = ctx.createLinearGradient(0, 0, 512, 720);
+  if (interior) {
+    base.addColorStop(0, "#e5d4ac"); base.addColorStop(0.5, "#f7edd1"); base.addColorStop(1, "#c8a86c");
+  } else {
+    base.addColorStop(0, "#45131f"); base.addColorStop(0.48, "#8f2632"); base.addColorStop(1, "#37121c");
+  }
+  ctx.fillStyle = base; ctx.fillRect(0, 0, c.width, c.height);
+  for (let i = 0; i < 1800; i++) {
+    const tone = interior ? "65,43,17" : "255,224,184";
+    ctx.fillStyle = "rgba(" + tone + "," + (Math.random() * 0.07) + ")";
+    ctx.fillRect(Math.random() * c.width, Math.random() * c.height, 1 + Math.random() * 2, 1);
+  }
+  ctx.strokeStyle = interior ? "rgba(133,94,38,.85)" : "rgba(224,187,111,.92)";
+  ctx.lineWidth = 5; ctx.strokeRect(28, 28, 456, 664);
+  ctx.lineWidth = 1.5; ctx.strokeRect(40, 40, 432, 640);
+  ctx.textAlign = "center";
+  ctx.fillStyle = interior ? "#765227" : "#f2d794";
+  ctx.font = "bold 30px Georgia, serif";
+  ctx.fillText(interior ? "COM CARINHO" : "BOAS FESTAS", 256, interior ? 110 : 92);
+  ctx.font = "italic 20px Georgia, serif";
+  ctx.fillText(interior ? "um livro de boas memórias" : "Natal 2026", 256, interior ? 640 : 650);
+  ctx.font = "30px Georgia, serif";
+  ctx.fillText("✦     ❄     ✦", 256, interior ? 580 : 590);
+  const texture = new THREE.CanvasTexture(c);
+  texture.encoding = THREE.sRGBEncoding;
+  texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  return texture;
+}
+const arteCapa = texturaCapa(false), arteInterior = texturaCapa(true);
+
+function texturaPaginas() {
+  const c = document.createElement("canvas");
+  c.width = 512; c.height = 720;
+  const ctx = c.getContext("2d");
+  ctx.fillStyle = "#f4e9d1"; ctx.fillRect(0, 0, c.width, c.height);
+  ctx.strokeStyle = "rgba(132,91,49,.16)"; ctx.lineWidth = 2;
+  for (let y = 110; y < 680; y += 34) {
+    ctx.beginPath(); ctx.moveTo(55, y); ctx.lineTo(457, y); ctx.stroke();
+  }
+  ctx.strokeStyle = "rgba(145,57,54,.28)"; ctx.beginPath(); ctx.moveTo(78, 70); ctx.lineTo(78, 680); ctx.stroke();
+  ctx.fillStyle = "#873541"; ctx.textAlign = "center"; ctx.font = "italic 29px Georgia, serif";
+  ctx.fillText("Boas Festas", 265, 92);
+  const texture = new THREE.CanvasTexture(c);
+  texture.encoding = THREE.sRGBEncoding;
+  texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  return texture;
+}
+const artePaginas = texturaPaginas();
+
+function texturaEmbrulho(cores, motivo) {
+  const c = document.createElement("canvas");
+  c.width = c.height = 512;
+  const ctx = c.getContext("2d");
+  const gradiente = ctx.createLinearGradient(0, 0, 512, 512);
+  gradiente.addColorStop(0, cores[0]); gradiente.addColorStop(0.52, cores[1]); gradiente.addColorStop(1, cores[2]);
+  ctx.fillStyle = gradiente; ctx.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 2500; i++) {
+    ctx.fillStyle = "rgba(255,235,205," + (Math.random() * 0.055) + ")";
+    ctx.fillRect(Math.random() * 512, Math.random() * 512, 1 + Math.random() * 2, 1);
+  }
+  ctx.fillStyle = motivo;
+  for (let y = 42; y < 512; y += 92) {
+    for (let x = 42; x < 512; x += 92) {
+      ctx.globalAlpha = 0.42;
+      ctx.beginPath();
+      for (let n = 0; n < 10; n++) {
+        const raio = n % 2 ? 5 : 12, angulo = n * Math.PI / 5 - Math.PI / 2;
+        const px = x + Math.cos(angulo) * raio, py = y + Math.sin(angulo) * raio;
+        n ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+      }
+      ctx.closePath(); ctx.fill();
+    }
+  }
+  ctx.globalAlpha = 1;
+  const texture = new THREE.CanvasTexture(c);
+  texture.encoding = THREE.sRGBEncoding;
+  texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  return texture;
+}
+
+function faixaCurva(curve, largura, segmentos, material) {
+  const vertices = [], indices = [], uvs = [];
+  for (let i = 0; i <= segmentos; i++) {
+    const u = i / segmentos, ponto = curve.getPointAt(u), tangente = curve.getTangentAt(u);
+    const lado = new THREE.Vector3(-tangente.y, tangente.x, 0).normalize();
+    const a = ponto.clone().addScaledVector(lado, largura / 2);
+    const b = ponto.clone().addScaledVector(lado, -largura / 2);
+    vertices.push(a.x, a.y, a.z, b.x, b.y, b.z);
+    uvs.push(0, u, 1, u);
+    if (i < segmentos) {
+      const base = i * 2;
+      indices.push(base, base + 1, base + 2, base + 1, base + 3, base + 2);
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(vertices, 3));
+  geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  return new THREE.Mesh(geometry, material);
+}
+
+function criarLivro(corCapa) {
+  const livro = new THREE.Group();
+  const folhas = [];
+  const papel = new THREE.MeshStandardMaterial({ color: 0xf4ead5, roughness: 0.86 });
+  const paginas = new THREE.Mesh(geometriaCaixa(1.46, 1.88, 0.2, 0.045), papel);
+  const contracapa = new THREE.Mesh(geometriaCaixa(1.58, 2.02, 0.12, 0.07),
+    new THREE.MeshPhysicalMaterial({ color: corCapa, roughness: 0.52, clearcoat: 0.16 }));
+  const lombada = new THREE.Mesh(geometriaCaixa(0.2, 2.08, 0.3, 0.07),
+    new THREE.MeshPhysicalMaterial({ color: 0x541522, roughness: 0.44, clearcoat: 0.2 }));
+  contracapa.position.z = -0.15;
+  lombada.position.set(-0.74, 0, -0.02);
+  livro.add(contracapa, paginas, lombada);
+  for (let i = 0; i < 9; i++) {
+    const folha = new THREE.Mesh(new THREE.BoxGeometry(1.42, 1.84, 0.008),
+      new THREE.MeshStandardMaterial({ color: i % 2 ? 0xf8f0df : 0xe9ddc4, roughness: 0.92 }));
+    folha.position.z = -0.09 + i * 0.02;
+    livro.add(folha);
+  }
+  for (let i = 0; i < 3; i++) {
+    const pagina = new THREE.Group();
+    pagina.position.set(-0.72, 0, 0.107 + i * 0.003);
+    const folha = new THREE.Mesh(new THREE.PlaneGeometry(1.42, 1.84),
+      new THREE.MeshBasicMaterial({ map: artePaginas, side: THREE.DoubleSide, toneMapped: false }));
+    folha.position.set(0.72, 0, 0.002);
+    pagina.add(folha);
+    livro.add(pagina);
+    folhas.push(pagina);
+  }
+  [-0.62, 0, 0.62].forEach(y => {
+    const detalheLombada = new THREE.Mesh(new THREE.BoxGeometry(0.205, 0.026, 0.305), dourado);
+    detalheLombada.position.set(-0.74, y, -0.02);
+    livro.add(detalheLombada);
+  });
+
+  const capa = new THREE.Group();
+  capa.position.set(-0.76, 0, 0.14);
+  const painel = new THREE.Mesh(geometriaCaixa(1.58, 2.04, 0.12, 0.07),
+    new THREE.MeshPhysicalMaterial({ color: corCapa, roughness: 0.5, clearcoat: 0.24, clearcoatRoughness: 0.48 }));
+  painel.position.x = 0.79;
+  capa.add(painel);
+  const arte = new THREE.Mesh(new THREE.PlaneGeometry(1.49, 1.95),
+    new THREE.MeshBasicMaterial({ map: arteCapa, toneMapped: false }));
+  arte.position.set(0.79, 0, 0.064);
+  capa.add(arte);
+  const interior = new THREE.Mesh(new THREE.PlaneGeometry(1.48, 1.94),
+    new THREE.MeshBasicMaterial({ map: arteInterior, toneMapped: false }));
+  interior.position.set(0.79, 0, -0.066);
+  interior.rotation.y = Math.PI;
+  capa.add(interior);
+  const logo = new THREE.Mesh(new THREE.PlaneGeometry(0.84, 0.96),
+    new THREE.MeshBasicMaterial({ map: livroLogo, transparent: true, depthWrite: false, toneMapped: false }));
+  logo.position.set(0.79, 0.02, 0.068);
+  capa.add(logo);
+  livro.add(capa);
+  return { group: livro, cover: capa, pages: folhas };
+}
+
+const caixa3d = new THREE.Group();
+caixa3d.position.set(0, -0.52, -4.7);
+caixa3d.visible = false;
+scene.add(caixa3d);
+const embrulhoVermelho = texturaEmbrulho(["#5b0d1b", "#9d1427", "#610b1c"], "#d6b268");
+const embrulhoVerde = texturaEmbrulho(["#063322", "#0c5739", "#06291f"], "#b78b3d");
+const papelPresente = new THREE.MeshPhysicalMaterial({
+  map: embrulhoVermelho, roughness: 0.62, metalness: 0.01, clearcoat: 0.04
+});
+const corpoCaixa = new THREE.Mesh(geometriaCaixa(1.62, 0.98, 1.34, 0.09), papelPresente);
+corpoCaixa.position.y = 0.49;
+caixa3d.add(corpoCaixa);
+const fitaCorpo = new THREE.MeshPhysicalMaterial({
+  color: 0xa87518, metalness: 0.1, roughness: 0.46, clearcoat: 0.12, clearcoatRoughness: 0.4,
+  side: THREE.DoubleSide
+});
+const faixaVertical = new THREE.Mesh(geometriaCaixa(0.19, 1.02, 1.38, 0.025), fitaCorpo);
+const faixaHorizontal = new THREE.Mesh(geometriaCaixa(1.65, 0.17, 1.38, 0.025), fitaCorpo);
+faixaVertical.position.y = 0.5;
+faixaHorizontal.position.y = 0.72;
+caixa3d.add(faixaVertical, faixaHorizontal);
+
+const tampa = new THREE.Group();
+tampa.position.set(0, 0.98, -0.67);
+const tampaMesh = new THREE.Mesh(geometriaCaixa(1.78, 0.2, 1.42, 0.055),
+  new THREE.MeshPhysicalMaterial({ map: embrulhoVerde, roughness: 0.58, clearcoat: 0.06 }));
+tampaMesh.position.set(0, 0.1, 0.71);
+tampa.add(tampaMesh);
+const faixaTampa = new THREE.Mesh(geometriaCaixa(0.2, 0.23, 1.44, 0.025), dourado);
+faixaTampa.position.set(0, 0.1, 0.71);
+tampa.add(faixaTampa);
+const laco = new THREE.Group();
+[-1, 1].forEach(side => {
+  const caminho = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(0, 0.27, 0.71),
+    new THREE.Vector3(side * 0.18, 0.39, 0.71),
+    new THREE.Vector3(side * 0.37, 0.57, 0.71),
+    new THREE.Vector3(side * 0.49, 0.53, 0.71),
+    new THREE.Vector3(side * 0.44, 0.34, 0.71),
+    new THREE.Vector3(side * 0.23, 0.28, 0.71),
+    new THREE.Vector3(0, 0.27, 0.71)
+  ]);
+  laco.add(faixaCurva(caminho, 0.14, 48, fitaCorpo));
+});
+const noLaco = new THREE.Mesh(geometriaCaixa(0.22, 0.17, 0.17, 0.06), dourado);
+noLaco.position.set(0, 0.29, 0.71);
+laco.add(noLaco);
+[
+  [[0, 0.27, 0.71], [-0.12, 0.18, 0.76], [-0.27, 0.1, 0.79], [-0.4, 0.05, 0.78]],
+  [[0, 0.27, 0.71], [0.12, 0.18, 0.76], [0.27, 0.1, 0.79], [0.4, 0.05, 0.78]]
+].forEach(points => {
+  const tail = new THREE.CatmullRomCurve3(points.map(([x, y, z]) => new THREE.Vector3(x, y, z)));
+  laco.add(faixaCurva(tail, 0.15, 24, fitaCorpo));
+});
+tampa.add(laco);
+caixa3d.add(tampa);
+
+const etiquetaTextureCanvas = document.createElement("canvas");
+etiquetaTextureCanvas.width = 256; etiquetaTextureCanvas.height = 320;
+const etiquetaCtx = etiquetaTextureCanvas.getContext("2d");
+etiquetaCtx.fillStyle = "#eee1c5"; etiquetaCtx.fillRect(0, 0, 256, 320);
+etiquetaCtx.strokeStyle = "#b78b41"; etiquetaCtx.lineWidth = 6; etiquetaCtx.strokeRect(14, 14, 228, 292);
+etiquetaCtx.textAlign = "center"; etiquetaCtx.fillStyle = "#7b202d";
+etiquetaCtx.font = "bold 30px Georgia, serif"; etiquetaCtx.fillText("Feliz", 128, 150);
+etiquetaCtx.fillText("Natal", 128, 190);
+etiquetaCtx.font = "26px Georgia, serif"; etiquetaCtx.fillStyle = "#b78b41";
+etiquetaCtx.fillText("✦", 128, 240);
+const etiquetaTexture = new THREE.CanvasTexture(etiquetaTextureCanvas);
+etiquetaTexture.encoding = THREE.sRGBEncoding;
+const etiqueta = new THREE.Group();
+const cartao = new THREE.Mesh(geometriaCaixa(0.3, 0.4, 0.035, 0.035),
+  new THREE.MeshStandardMaterial({ color: 0xf0e3c7, roughness: 0.76 }));
+cartao.position.set(0.55, 0.45, 0.68);
+etiqueta.add(cartao);
+const cartaoArte = new THREE.Mesh(new THREE.PlaneGeometry(0.27, 0.36),
+  new THREE.MeshBasicMaterial({ map: etiquetaTexture, toneMapped: false }));
+cartaoArte.position.set(0.55, 0.45, 0.703);
+etiqueta.add(cartaoArte);
+const cordao = new THREE.CatmullRomCurve3([
+  new THREE.Vector3(0.4, 0.94, 0.69), new THREE.Vector3(0.57, 0.75, 0.7),
+  new THREE.Vector3(0.55, 0.66, 0.7)
+]);
+etiqueta.add(new THREE.Mesh(new THREE.TubeGeometry(cordao, 16, 0.012, 6, false), dourado));
+caixa3d.add(etiqueta);
+
+const abas = new THREE.Group();
+const frente = new THREE.Group();
+frente.position.set(0, 0.98, 0.67);
+const abaFrente = new THREE.Mesh(new THREE.BoxGeometry(1.58, 0.08, 0.67),
+  new THREE.MeshStandardMaterial({ color: 0xc3313c, roughness: 0.45 }));
+abaFrente.position.z = 0.335;
+frente.add(abaFrente);
+abas.add(frente);
+const traseira = new THREE.Group();
+traseira.position.set(0, 0.98, -0.67);
+const abaTraseira = new THREE.Mesh(new THREE.BoxGeometry(1.58, 0.08, 0.67),
+  new THREE.MeshStandardMaterial({ color: 0xc3313c, roughness: 0.45 }));
+abaTraseira.position.z = -0.335;
+traseira.add(abaTraseira);
+abas.add(traseira);
+const esquerda = new THREE.Group();
+esquerda.position.set(-0.81, 0.98, 0);
+const abaEsquerda = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.08, 1.3),
+  new THREE.MeshStandardMaterial({ color: 0x23774f, roughness: 0.45 }));
+abaEsquerda.position.x = -0.33;
+esquerda.add(abaEsquerda);
+abas.add(esquerda);
+const direita = new THREE.Group();
+direita.position.set(0.81, 0.98, 0);
+const abaDireita = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.08, 1.3),
+  new THREE.MeshStandardMaterial({ color: 0x23774f, roughness: 0.45 }));
+abaDireita.position.x = 0.33;
+direita.add(abaDireita);
+abas.add(direita);
+abas.visible = false;
+caixa3d.add(abas);
+
+const livroNaCaixa = criarLivro(0x9b2634);
+livroNaCaixa.group.scale.setScalar(0.36);
+livroNaCaixa.group.rotation.x = -0.18;
+livroNaCaixa.group.position.set(0, 0.65, 0.78);
+livroNaCaixa.group.visible = false;
+caixa3d.add(livroNaCaixa.group);
+
+const livro3d = criarLivro(0x9b2634);
+livro3d.group.position.set(0, -0.05, -4.5);
+livro3d.group.visible = false;
+scene.add(livro3d.group);
+const sombraPresente = new THREE.Sprite(new THREE.SpriteMaterial({
+  map: brilho("rgba(2,7,18,.65)"), transparent: true, depthWrite: false, opacity: 0.72
+}));
+sombraPresente.scale.set(2.7, 0.68, 1);
+sombraPresente.position.set(0, -0.69, -4.42);
+sombraPresente.visible = false;
+scene.add(sombraPresente);
+[caixa3d, livro3d.group].forEach(root => root.traverse(object => {
+  if (object.isMesh) { object.castShadow = true; object.receiveShadow = true; }
+}));
+let giftProgress = 0, giftProgressTarget = 0, bookLift = 0, bookLiftTarget = 0;
+let bookOpenTarget = 0, bookOpenProgress = 0, giftImpact = 0;
+
 // Neve
 const N = 700, pos = new Float32Array(N * 3), vel = new Float32Array(N);
 for (let i = 0; i < N; i++) {
@@ -294,9 +763,18 @@ canvas.addEventListener("pointerdown", e => { arrastar = true; ultimoX = e.clien
 addEventListener("pointerup", () => arrastar = false);
 addEventListener("pointermove", e => { if (arrastar) { rotY += (e.clientX - ultimoX) * 0.01; ultimoX = e.clientX; } });
 
+function ajustarCanvasArvore() {
+  const bounds = canvasArvore.getBoundingClientRect();
+  if (!bounds.width || !bounds.height) return;
+  rendererArvore.setSize(bounds.width, bounds.height, false);
+  cameraArvore.aspect = bounds.width / bounds.height;
+  cameraArvore.updateProjectionMatrix();
+}
+
 function ajustar() {
   renderer.setSize(innerWidth, innerHeight, false);
   camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  ajustarCanvasArvore();
 }
 addEventListener("resize", ajustar); ajustar();
 
@@ -304,6 +782,41 @@ const relogio = new THREE.Clock();
 function animar() {
   requestAnimationFrame(animar);
   const dt = relogio.getDelta(), t = relogio.elapsedTime;
+  const suavizar = Math.min(dt * 5, 1);
+  giftProgress += (giftProgressTarget - giftProgress) * suavizar;
+  bookLift += (bookLiftTarget - bookLift) * suavizar;
+  bookOpenProgress += (bookOpenTarget - bookOpenProgress) * Math.min(dt * 4.8, 1);
+  giftImpact *= Math.exp(-dt * 5.5);
+  const abertura = 1 - Math.pow(1 - giftProgress, 2.5);
+  const frenteAberta = abertura;
+  const traseiraAberta = Math.max(0, (abertura - 0.12) / 0.88);
+  const lateraisAbertas = Math.max(0, (abertura - 0.22) / 0.78);
+  const livroSobe = 1 - Math.pow(1 - bookLift, 2);
+  tampa.position.y = 0.98 + abertura * 0.11 + giftImpact * 0.025;
+  tampa.rotation.x = -abertura * 1.36 + Math.sin(t * 12) * giftImpact * 0.045;
+  laco.rotation.z = Math.sin(t * 2.4) * 0.045 + abertura * 0.16;
+  frente.rotation.x = -frenteAberta * 1.2;
+  traseira.rotation.x = traseiraAberta * 1.2;
+  esquerda.rotation.z = lateraisAbertas * 1.18;
+  direita.rotation.z = -lateraisAbertas * 1.18;
+  livroNaCaixa.group.position.y = 0.65 + livroSobe * 0.78;
+  livroNaCaixa.group.rotation.x = -0.18 + livroSobe * 0.12;
+  livroNaCaixa.group.rotation.z = -livroSobe * 0.08;
+  livroNaCaixa.group.scale.setScalar(0.36 + livroSobe * 0.27);
+  caixa3d.scale.set(1.04 + giftImpact * 0.025, 1.04 - giftImpact * 0.04, 1.04 + giftImpact * 0.025);
+  caixa3d.position.y = -0.52 + Math.sin(t * 1.6) * 0.025 + giftImpact * 0.035;
+  caixa3d.rotation.y = 0.42 + Math.sin(t * 0.5) * 0.045 + Math.sin(t * 15) * giftImpact * 0.04;
+  livro3d.group.position.y = -0.05 + Math.sin(t * 1.3) * 0.035 - bookOpenProgress * 0.07;
+  livro3d.group.rotation.x = Math.sin(t * 0.65) * 0.025 - bookOpenProgress * 0.05;
+  livro3d.group.rotation.y = 0.4 + Math.sin(t * 0.42) * 0.035 + bookOpenProgress * 0.08;
+  const coverOpen = 1 - Math.pow(1 - bookOpenProgress, 3);
+  livro3d.cover.rotation.y = coverOpen * Math.PI * 0.84 + Math.sin(t * 16) * (1 - bookOpenProgress) * bookOpenProgress * 0.09;
+  livro3d.pages.forEach((page, index) => {
+    const reveal = Math.max(0, Math.min(1, (bookOpenProgress - index * 0.12) / (1 - index * 0.12)));
+    page.rotation.y = -reveal * (0.08 + index * 0.035);
+  });
+  sombraPresente.visible = caixa3d.visible || livro3d.group.visible;
+  sombraPresente.position.x = livro3d.group.visible ? 0 : caixa3d.position.x;
   if (!arrastar) rotY += dt * 0.3;
   arvore.rotation.y = rotY;
   estrela.rotation.y = Math.sin(t * 0.8) * 0.6;
@@ -315,45 +828,149 @@ function animar() {
   }
   geoNeve.attributes.position.needsUpdate = true;
   renderer.render(scene, camera);
+  if (arvore.visible) rendererArvore.render(sceneArvore, cameraArvore);
 }
 animar();
 
-/* ================= Câmara, áudio e mensagem ================= */
-const voz = $("voz"), botaoSom = $("som");
+/* ================= Experiência de Natal ================= */
+const botaoSom = $("som");
 let mudo = false;
 
-function mostrarMensagem() { $("msg").classList.add("ver"); Musica.volume(CONFIG.volumeMusica); }
+const giftScreen = $("gift-screen"), bookScreen = $("book-screen"), cardScreen = $("card-screen");
+const giftWrap = $("embrulho"), giftButton = $("presente"), counter = $("contador");
+let giftTarget = 0, giftClicks = 0, giftAcceptAfter = 0;
+$("mensagem-final").textContent = CONFIG.mensagem;
 
-async function ligarCamara() {
-  try {
-    const fluxo = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } }, audio: false });
-    $("cam").srcObject = fluxo; await $("cam").play();
-    document.body.classList.add("com-camara");
-  } catch (e) { console.warn("Sem câmara, a usar o fundo de Natal:", e); }
-}
-
-$("abrir").addEventListener("click", async () => {
-  $("abrir").disabled = true;
+$("comecar").addEventListener("click", () => {
+  $("comecar").disabled = true;
   Musica.vol = CONFIG.volumeMusica;
-  Musica.iniciar();                 // arranca já no toque (exigido pelo browser)
-  await ligarCamara();
+  Musica.iniciar();
   $("inicio").classList.add("fora");
-  botaoSom.style.display = "block";
-  setTimeout(() => $("titulo").classList.add("ver"), 400);
-
-  let mostrada = false;
-  const fim = () => { if (!mostrada) { mostrada = true; mostrarMensagem(); } };
-  setTimeout(() => {
-    Musica.volume(CONFIG.volumeMusicaComVoz);
-    voz.play().catch(fim);
-    voz.addEventListener("ended", fim);
-    voz.addEventListener("error", () => setTimeout(fim, CONFIG.segundosSemVoz * 1000));
-  }, 2500);
-  setTimeout(fim, (CONFIG.segundosSemVoz + 40) * 1000);   // rede de segurança
+  arvore.visible = false;
+  caixa3d.visible = true;
+  giftProgress = 0; giftProgressTarget = 0; bookLift = 0; bookLiftTarget = 0;
+  abas.visible = false; livroNaCaixa.group.visible = false;
+  giftTarget = 3 + Math.floor(Math.random() * 4);
+  giftClicks = 0;
+  giftAcceptAfter = Date.now() + 1400;
+  counter.textContent = "0 / " + giftTarget;
+  setTimeout(() => giftScreen.classList.add("active"), 650);
 });
 
+giftButton.addEventListener("click", () => {
+  if (Date.now() < giftAcceptAfter || giftClicks >= giftTarget) return;
+  giftClicks++;
+  giftImpact = 1;
+  counter.textContent = giftClicks + " / " + giftTarget;
+  $("instrucao-prenda").textContent = giftClicks === giftTarget
+    ? "A surpresa está pronta!"
+    : "Mais " + (giftTarget - giftClicks) + " toques para abrir...";
+  giftProgressTarget = giftClicks / giftTarget;
+  if (giftClicks === 1) {
+    abas.visible = true;
+    livroNaCaixa.group.visible = true;
+  }
+  bookLiftTarget = giftClicks === giftTarget ? 1 : Math.min(giftProgressTarget * 0.42, 0.4);
+  if (giftClicks === giftTarget) {
+    giftButton.disabled = true;
+    setTimeout(() => {
+      giftScreen.classList.remove("active");
+      caixa3d.visible = false;
+      livro3d.group.visible = true;
+      livro3d.cover.rotation.y = 0;
+      bookOpenTarget = 0;
+      bookScreen.classList.add("active");
+    }, 850);
+  }
+});
+
+$("abrir-livro").addEventListener("click", event => {
+  event.currentTarget.disabled = true;
+  bookOpenTarget = 1;
+  setTimeout(() => {
+    bookScreen.classList.remove("active");
+    livro3d.group.visible = false;
+    arvore.visible = true;
+    cardScreen.classList.add("active");
+    requestAnimationFrame(ajustarCanvasArvore);
+    botaoSom.style.display = "block";
+    document.querySelectorAll(".raspar").forEach(prepararRaspadinha);
+  }, 850);
+});
+
+function prepararRaspadinha(canvasRaspar) {
+  const ctx = canvasRaspar.getContext("2d", { willReadFrequently: true });
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const rect = canvasRaspar.getBoundingClientRect();
+  canvasRaspar.width = Math.round(rect.width * dpr);
+  canvasRaspar.height = Math.round(rect.height * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = "#b8c5d8";
+  ctx.fillRect(0, 0, rect.width, rect.height);
+  ctx.fillStyle = "rgba(255,255,255,.32)";
+  for (let i = 0; i < 140; i++) {
+    const x = Math.random() * rect.width, y = Math.random() * rect.height;
+    ctx.beginPath(); ctx.arc(x, y, Math.random() * 2 + 0.5, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.globalCompositeOperation = "destination-out";
+  let raspando = false, anterior = null, revelado = false;
+
+  function ponto(evento) {
+    const bounds = canvasRaspar.getBoundingClientRect();
+    return { x: evento.clientX - bounds.left, y: evento.clientY - bounds.top };
+  }
+  function apagar(evento) {
+    if (!raspando || revelado) return;
+    evento.preventDefault();
+    const atual = ponto(evento);
+    ctx.beginPath();
+    ctx.lineWidth = 38;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    if (anterior) {
+      ctx.moveTo(anterior.x, anterior.y);
+      ctx.lineTo(atual.x, atual.y);
+    } else {
+      ctx.moveTo(atual.x, atual.y);
+      ctx.lineTo(atual.x, atual.y);
+    }
+    ctx.stroke();
+    anterior = atual;
+  }
+  function verificarRevelacao() {
+    if (revelado) return;
+    const largura = canvasRaspar.width, altura = canvasRaspar.height;
+    const pixels = ctx.getImageData(0, 0, largura, altura).data;
+    let transparentes = 0, total = 0;
+    for (let i = 3; i < pixels.length; i += 4 * 24) {
+      total++;
+      if (pixels[i] < 180) transparentes++;
+    }
+    if (transparentes / total > 0.3) {
+      revelado = true;
+      canvasRaspar.classList.add("fechado");
+      canvasRaspar.parentElement.querySelector(".dica").classList.add("escondida");
+      if (document.querySelectorAll(".raspar.fechado").length === 2) {
+        Musica.volume(CONFIG.volumeMusica);
+      }
+    }
+  }
+  canvasRaspar.addEventListener("pointerdown", evento => {
+    evento.preventDefault();
+    raspando = true;
+    anterior = ponto(evento);
+    canvasRaspar.setPointerCapture(evento.pointerId);
+    apagar(evento);
+  });
+  canvasRaspar.addEventListener("pointermove", apagar);
+  canvasRaspar.addEventListener("pointerup", () => {
+    raspando = false; anterior = null; verificarRevelacao();
+  });
+  canvasRaspar.addEventListener("pointercancel", () => { raspando = false; anterior = null; });
+}
+
 botaoSom.addEventListener("click", () => {
-  mudo = !mudo; Musica.silenciar(mudo); voz.muted = mudo;
+  mudo = !mudo; Musica.silenciar(mudo);
   botaoSom.innerHTML = mudo ? "&#128263;" : "&#128266;";
 });
 </script>
